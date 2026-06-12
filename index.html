@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Resume Scanner</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.4.120/pdf.min.js"></script>
+</head>
+<body>
+    <div class="container">
+
+  <div id="uploadScreen" class="center">
+
+    <h1>💼Resume Analyzer</h1>
+
+    <p>
+      Upload multiple TXT resumes and rank candidates automatically
+    </p>
+
+    <input
+      type="file"
+      id="fileInput"
+      multiple
+      accept=".txt"
+    >
+
+    <select id="roleSelect">
+
+      <option value="sde">
+        Software Engineer
+      </option>
+
+      <option value="data">
+        Data Analyst
+      </option>
+
+      <option value="ml">
+        ML Engineer
+      </option>
+
+    </select>
+
+    <button onclick="startAnalysis()">
+      Analyze Candidates
+    </button>
+
+  </div>
+
+
+  <!-- LOADING SCREEN -->
+  <div id="loadingScreen" class="hidden center">
+
+    <div class="loader"></div>
+
+    <p>Analyzing resumes...</p>
+
+  </div>
+
+
+  <!-- RESULTS -->
+  <div id="resultScreen" class="hidden">
+
+    <div class="top-bar">
+
+      <h2>
+        📊 Candidate Ranking Dashboard
+      </h2>
+
+    </div>
+
+    <div id="rankingContainer"></div>
+
+  </div>
+
+</div>
+    <script src="script.js"></script>
+</body>
+</html>
